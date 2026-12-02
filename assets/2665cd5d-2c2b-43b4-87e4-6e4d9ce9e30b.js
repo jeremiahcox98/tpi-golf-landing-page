@@ -19,8 +19,9 @@ const scheduleFormWrap = document.getElementById('scheduleFormWrap');
 const scheduleForm = document.getElementById('scheduleForm');
 const scheduleSuccess = document.getElementById('scheduleSuccess');
 
-// Set to your form endpoint (Formspree, webhook, etc.) to POST submissions.
-const FORM_ENDPOINT = '';
+// Leads go to the drjeremiahcox.com lead pipeline (saved first, then email, Slack and Notion).
+// At the drjeremiahcox.com launch, switch this to https://drjeremiahcox.com/api/lead.
+const FORM_ENDPOINT = 'https://drjeremiahcox-website.jeremiah-cox98.workers.dev/api/lead';
 
 function openVslModal() {
   if (!vslModal) return;
@@ -113,7 +114,7 @@ if (scheduleForm) {
         const res = await fetch(FORM_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(data),
+          body: JSON.stringify({ ...data, form: 'golf-evaluation', page: location.hostname + location.pathname }),
         });
         if (!res.ok) throw new Error('Request failed');
       }
